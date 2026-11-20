@@ -31,6 +31,10 @@
 		<Compiler>
 			<Add option="-Wall" />
 		</Compiler>
+		<Unit filename="image_io.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="image_io.h" />
 		<Unit filename="main.c">
 			<Option compilerVar="CC" />
 		</Unit>
