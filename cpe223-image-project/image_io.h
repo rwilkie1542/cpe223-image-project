@@ -27,5 +27,4 @@ int readImage(const char *filename, unsigned char image[][MAX_WIDTH],
 int writeImage(const char *filename, unsigned char image[][MAX_WIDTH],
                int width, int height);
 
-
 #endif

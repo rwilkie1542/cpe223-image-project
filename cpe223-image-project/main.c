@@ -9,7 +9,7 @@
 
 #include <stdio.h>
 #include "image_io.h"
-
+#include "High_Pass_Filter.h"
 /* static: image arrays are too large for local (stack) variables */
 static unsigned char image[MAX_HEIGHT][MAX_WIDTH];
 
@@ -31,7 +31,7 @@ int main(void)
     printf("Top-left pixel:  %d\n", image[0][0]);
     printf("Center pixel:    %d\n", image[height / 2][width / 2]);
 
-
+    High_Pass_Filter(image,width,height);
     /* Output: save the image (the extension picks the format) */
     if (!writeImage("output/result2.png", image, width, height)) {
         return 1;
