@@ -10,6 +10,7 @@
 #include <stdio.h>
 #include "image_io.h"
 #include "High_Pass_Filter.h"
+#include "Low_Pass_Filter.h"
 /* static: image arrays are too large for local (stack) variables */
 static unsigned char image[MAX_HEIGHT][MAX_WIDTH];
 
@@ -30,6 +31,12 @@ int main(void)
     printf("Loaded %s: %d x %d pixels\n", filename, width, height);
     printf("Top-left pixel:  %d\n", image[0][0]);
     printf("Center pixel:    %d\n", image[height / 2][width / 2]);
+
+    //Run the low-pass filter and check whether the blurred image saved.
+    if(Low_Pass_Filter(image, width, height)){
+        printf("Could not save output/blur.png\n");
+        return 1;
+    }
 
     High_Pass_Filter(image,width,height);
     /* Output: save the image (the extension picks the format) */

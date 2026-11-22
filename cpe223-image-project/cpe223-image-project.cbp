@@ -35,6 +35,10 @@
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="High_Pass_Filter.h" />
+		<Unit filename="Low_Pass_Filter.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="Low_Pass_Filter.h" />
 		<Unit filename="image_io.c">
 			<Option compilerVar="CC" />
 		</Unit>
