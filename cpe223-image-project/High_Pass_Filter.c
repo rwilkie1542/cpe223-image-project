@@ -20,16 +20,16 @@ int ImageRow,ImageColumn,Searchrow,SearchColumn,total;
      filter[2][1] =-1;
      filter[2][2] =-1;
     // moves through the image left to right
-    for (ImageRow=0;ImageRow<height;ImageRow++){
+    for (ImageRow=1;ImageRow<height;ImageRow++){
 
     // moves through image top to bottom
-        for (ImageColumn=0;ImageColumn<width;ImageColumn++){
+        for (ImageColumn=1;ImageColumn<width;ImageColumn++){
 
             //Moves through hte search area from left to right and top to bottom and copies what ever the current image values are
             for (Searchrow=0; Searchrow<3;Searchrow++){
                 for (SearchColumn=0;SearchColumn<3;SearchColumn++){
                         // copies the current image pixels into the Search array
-                    Search[Searchrow][SearchColumn] = image[Searchrow][SearchColumn];
+                    Search[Searchrow][SearchColumn] = image[ImageRow+Searchrow][ImageColumn+Searchrow];
                 }
             }
         total=0;
