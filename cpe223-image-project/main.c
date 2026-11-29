@@ -11,6 +11,9 @@
 #include "image_io.h"
 #include "High_Pass_Filter.h"
 #include "Low_Pass_Filter.h"
+#include "Histogram_Equalization.h"
+#include "Menu.h"
+
 /* static: image arrays are too large for local (stack) variables */
 static unsigned char image[MAX_HEIGHT][MAX_WIDTH];
 
@@ -32,7 +35,7 @@ int main(void)
     printf("Top-left pixel:  %d\n", image[0][0]);
     printf("Center pixel:    %d\n", image[height / 2][width / 2]);
 
-    //Run the low-pass filter and check whether the blurred image saved.
+    //Run the low-pass filter and check if blurred image saved.
     if(Low_Pass_Filter(image, width, height)){
         printf("Could not save output/blur.png\n");
         return 1;
@@ -45,5 +48,11 @@ int main(void)
     }
     printf("Saved output/result2.png\n");
 
-    return 0;
+    // Run the histogram equalization and check if blurred image saved.
+    if(Histogram_Equalization(image, width, height)){
+        printf("Could not save the output/equalized.png\n");
+        return 1;
+    }
+
+    return Menu(image, width, height);
 }

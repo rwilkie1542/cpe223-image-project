@@ -35,10 +35,18 @@
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="High_Pass_Filter.h" />
+		<Unit filename="Histogram_Equalization.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="Histogram_Equalization.h" />
 		<Unit filename="Low_Pass_Filter.c">
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="Low_Pass_Filter.h" />
+		<Unit filename="Menu.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="Menu.h" />
 		<Unit filename="image_io.c">
 			<Option compilerVar="CC" />
 		</Unit>
