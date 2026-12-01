@@ -13,7 +13,7 @@
 #include "Low_Pass_Filter.h"
 #include "Histogram_Equalization.h"
 #include "Menu.h"
-
+#include "Segmentation.h"
 /* static: image arrays are too large for local (stack) variables */
 static unsigned char image[MAX_HEIGHT][MAX_WIDTH];
 

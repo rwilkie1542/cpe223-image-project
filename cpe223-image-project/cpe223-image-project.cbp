@@ -47,6 +47,10 @@
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="Menu.h" />
+		<Unit filename="Segmentation.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="Segmentation.h" />
 		<Unit filename="image_io.c">
 			<Option compilerVar="CC" />
 		</Unit>
