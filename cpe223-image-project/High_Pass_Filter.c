@@ -39,7 +39,7 @@ int ImageRow,ImageColumn,Searchrow,SearchColumn,total;
                 total = total+Search[Searchrow][SearchColumn]*filter[Searchrow][SearchColumn];
             }
         }
-        // sets the limit for the image colors
+        // sets the limit for the image colors since grayscale runs from 0 to 255
         if(total<0){
             total=0;
         }
@@ -47,7 +47,7 @@ int ImageRow,ImageColumn,Searchrow,SearchColumn,total;
             total=255;
         }
 
-        outputimage[ImageRow][ImageColumn]= total;
+        outputimage[ImageRow][ImageColumn]= total; // writes the output as whatever the total of the applied filter is
 
         }
     }

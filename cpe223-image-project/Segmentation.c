@@ -4,8 +4,7 @@
 int Segmentation(unsigned char image[MAX_HEIGHT][MAX_WIDTH],int width, int height){
 int k,i,j;
 unsigned char outputimage[MAX_HEIGHT][MAX_WIDTH];
-int centroid[3];
-int distance[3];
+int centroid[5];
 int currentpixel;
 int currentIteration=0;
 int maximumIteration = 10;
@@ -13,10 +12,23 @@ int maximumIteration = 10;
 centroid[0]= 0;
 centroid[1] = 127;
 centroid[2] = 255;
+centroid[3] =63;
+centroid[4] =191;
 
-int newcentroidtotal[3];
-int centroidcount[3];
+int numbercentroids;
+//asks for the number of centroids
+printf("insert number of centroids max 5\n");
+scanf("%d", &numbercentroids);
+
+
+int distance[numbercentroids];
+int newcentroidtotal[numbercentroids];
+int centroidcount[numbercentroids];
 int centroidchanges=1;
+int closestmatch;
+int minimumDistance;
+
+
 
 // copies the base image to a output image to be rewritten
 for ( i=0; i<height; i++){
@@ -25,60 +37,62 @@ for ( i=0; i<height; i++){
     }
     }
 
-for (currentIteration=0;currentIteration<maximumIteration; currentIteration++){
+for (currentIteration=0;currentIteration< maximumIteration; currentIteration++){// sets a maximum number of iterations
 
     centroidchanges=0;
-        for (k=0; k<3;k++){// resets centroid count and centroid total
+        for (k=0; k<numbercentroids;k++){// resets centroid count and centroid total
 
         centroidcount[k]=0;
         newcentroidtotal[k]=0;
         }
 
-    for ( i=0; i<height; i++){
+    for ( i=0; i<height; i++){//moves through the image array
         for (j = 0; j<width; j++){
 
+        // saves the current images pixel as currentpixel
             currentpixel = image[i][j];
 
-            for (k =0; k<3; k++){// cycles through the 3 centroids
+
+            // resets the values
+            closestmatch=0;
+            minimumDistance = 1000;
+
+
+
+            for (k =0; k<numbercentroids; k++){// cycles through the  centroids
 
                 distance[k] = currentpixel-centroid[k];
 
                 if (distance[k]<0){//takes the absolute value of the distance
                     distance[k]=distance[k]*-1;
                 }
+
+//  if new closest distance assign it to minimum distance and save which centroid it was
+                if (distance [k]<minimumDistance){
+
+                    minimumDistance = distance[k];
+
+                    closestmatch = k;
                 }
-    // if the distance from centroid 0 is the closes add it to the total and add 1 to the counter
-        if (distance[0]<=distance[1]&& distance[0]<=distance[2]){
-            newcentroidtotal[0] = newcentroidtotal[0]+currentpixel;
-            centroidcount[0]= centroidcount[0]+1;
-
-        }
-
-    // if the distance from centroid 1 is the closes add it to the total and add 1 to the counter
-
-        else if (distance[1]<=distance[0]&& distance[1]<=distance[2]){
-            newcentroidtotal[1] = newcentroidtotal[1]+currentpixel;
-            centroidcount[1]= centroidcount[1]+1;
-
-        }
-
-     // if the distance from centroid 2 is the closes add it to the total and add 1 to the counter
-
-          else if (distance[2]<=distance[1]&& distance[2]<=distance[0]){
-            newcentroidtotal[2] = newcentroidtotal[2]+currentpixel;
-            centroidcount[2]= centroidcount[2]+1;
-
-        }
+                }
+// adds whatver the previous closestmatch was to the centroid total and centroid count for it to make a new average in the step after
+                    newcentroidtotal[closestmatch]= currentpixel+newcentroidtotal[closestmatch];
+                    centroidcount[closestmatch] = centroidcount[closestmatch]+1;
 
 
             }
         }// end of moving through the image
+
+
+
+
         //gets the new centroid by averaging all pixels added to them
-        for (k=0;k<3;k++){
+        for (k=0;k<numbercentroids;k++){
+                if(centroidcount[k]>0){
             centroid[k]=newcentroidtotal[k]/centroidcount[k];
         }
+        }
 
-        // adds the conditons for the while loop
 
 }
 
@@ -89,38 +103,31 @@ for (i= 0; i <height; i++){
     for(j = 0; j<width; j++){
 
  currentpixel = image[i][j];
+closestmatch = 0;
+minimumDistance = 1000;
+        for (k =0; k<numbercentroids; k++){// cycles through the  centroids
 
-        for (k =0; k<3; k++){// cycles through the 3 centroids
+                distance[k] = currentpixel-centroid[k];
 
-            distance[k] = currentpixel-centroid[k];
+                if (distance[k]<0){//takes the absolute value of the distance
+                    distance[k]=distance[k]*-1;
+                }
 
-            if (distance[k]<0){//takes the absolute value of the distance
-                distance[k]=distance[k]*-1;
+
+                if (distance [k]<minimumDistance){ //  if new closest distance assign it to minimum distance and save which centroid it was
+
+                    minimumDistance = distance[k];
+
+                    closestmatch = k;
+                }
+                }
+     outputimage[i][j] = centroid[closestmatch];
+    // assigns the closest centroid to the output image
+
+
             }
-            }
-// if the distance from centroid 0 is the closes add it to the total and add 1 to the counter
-    if (distance[0]<distance[1]&& distance[0]<distance[2]){
-      outputimage[i][j] = centroid[0];
+    }// end of moving through the image
 
-
-    }
-
-// if the distance from centroid 1 is the closes add it to the total and add 1 to the counter
-
-    else if (distance[1]<distance[0]&& distance[1]<distance[2]){
-     outputimage[i][j] = centroid[1];
-
-    }
-
- // if the distance from centroid 2 is the closes add it to the total and add 1 to the counter
-
-      else if (distance[2]<distance[1]&& distance[2]<distance[0]){
-     outputimage[i][j] = centroid[2];
-
-    }
-
-    }
-}
 if(!writeImage("output/segmented.png",outputimage,width,height)){
     return 1;
 }
