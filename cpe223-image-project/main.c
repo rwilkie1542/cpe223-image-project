@@ -35,29 +35,6 @@ int main(void)
     printf("Top-left pixel:  %d\n", image[0][0]);
     printf("Center pixel:    %d\n", image[height / 2][width / 2]);
 
-    //Run the low-pass filter and check if blurred image saved.
-    if(Low_Pass_Filter(image, width, height)){
-        printf("Could not save output/blur.png\n");
-        return 1;
-    }
-
-    High_Pass_Filter(image,width,height);
-    /* Output: save the image (the extension picks the format) */
-    if (!writeImage("output/result2.png", image, width, height)) {
-        printf("Could not save the output/Highpass.png\n");
-        return 1;
-    }
-
-
-    // Run the histogram equalization and check if blurred image saved.
-    if(Histogram_Equalization(image, width, height)){
-        printf("Could not save the output/equalized.png\n");
-        return 1;
-    }
-    if(!writeImage("output/segmented.png",outputimage,width,height)){
-        printf("Could not save the output/segmented.png\n");
-    return 1;
-}
 
     return Menu(image, width, height);
 }
