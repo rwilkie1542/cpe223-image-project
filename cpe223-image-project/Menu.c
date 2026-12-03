@@ -33,7 +33,7 @@ int Menu(unsigned char image[][MAX_WIDTH], int width, int height){
             Segmentation( image, width, height);
         }
         else if(choice != 0){
-            printf("Choose 0, 1, 2, 3.\n");
+            printf("Choose 0, 1, 2, 3, 4.\n");
         }
     }
 
