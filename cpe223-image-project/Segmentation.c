@@ -58,7 +58,6 @@ for (currentIteration=0;currentIteration< maximumIteration; currentIteration++){
             minimumDistance = 1000;
 
 
-
             for (k =0; k<numbercentroids; k++){// cycles through the  centroids
 
                 distance[k] = currentpixel-centroid[k];
@@ -79,11 +78,8 @@ for (currentIteration=0;currentIteration< maximumIteration; currentIteration++){
                     newcentroidtotal[closestmatch]= currentpixel+newcentroidtotal[closestmatch];
                     centroidcount[closestmatch] = centroidcount[closestmatch]+1;
 
-
             }
         }// end of moving through the image
-
-
 
 
         //gets the new centroid by averaging all pixels added to them

@@ -3,7 +3,7 @@
 #include "Low_Pass_Filter.h"
 #include "High_Pass_Filter.h"
 #include "Histogram_Equalization.h"
-#include "Segmentation.h"
+#include "Segmentation.h
 int Menu(unsigned char image[][MAX_WIDTH], int width, int height){
 
     int choice = -1;

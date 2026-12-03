@@ -44,15 +44,20 @@ int main(void)
     High_Pass_Filter(image,width,height);
     /* Output: save the image (the extension picks the format) */
     if (!writeImage("output/result2.png", image, width, height)) {
+        printf("Could not save the output/Highpass.png\n");
         return 1;
     }
-    printf("Saved output/result2.png\n");
+
 
     // Run the histogram equalization and check if blurred image saved.
     if(Histogram_Equalization(image, width, height)){
         printf("Could not save the output/equalized.png\n");
         return 1;
     }
+    if(!writeImage("output/segmented.png",outputimage,width,height)){
+        printf("Could not save the output/segmented.png\n");
+    return 1;
+}
 
     return Menu(image, width, height);
 }
